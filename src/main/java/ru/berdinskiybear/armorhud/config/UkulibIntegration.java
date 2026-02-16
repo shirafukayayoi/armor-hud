@@ -1,5 +1,9 @@
 package ru.berdinskiybear.armorhud.config;
 
+// DISABLED: Config screen is disabled for 1.19.4 compatibility
+// UkulibIntegration provides config screen integration with ukulib
+
+/*
 import net.minecraft.client.gui.screens.Screen;
 import net.uku3lig.ukulib.api.UkulibAPI;
 
@@ -11,3 +15,4 @@ public class UkulibIntegration implements UkulibAPI {
         return ArmorHudConfigScreen::new;
     }
 }
+*/

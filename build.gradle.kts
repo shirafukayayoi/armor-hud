@@ -1,6 +1,6 @@
 plugins {
-    id("net.fabricmc.fabric-loom-remap") version "1.14-SNAPSHOT"
-    id("io.freefair.lombok") version "9.1.0"
+    id("fabric-loom") version "1.1-SNAPSHOT"
+    id("io.freefair.lombok") version "6.6.3"
 }
 
 version = "${project.property("mod_version")}+mc${project.property("minecraft_version")}"
@@ -16,6 +16,9 @@ repositories {
             includeGroup("maven.modrinth")
         }
     }
+    maven {
+        url = uri("https://jitpack.io")
+    }
 }
 
 dependencies {
@@ -24,8 +27,10 @@ dependencies {
     modImplementation("net.fabricmc:fabric-loader:${project.property("loader_version")}")
 
     modApi("net.uku3lig:ukulib:${project.property("ukulib_version")}")
-
-    modCompileOnly("maven.modrinth:bedrockify:${project.property("bedrockify_version")}")
+    
+    implementation("com.github.LlamaLad7:MixinExtras:0.2.0-beta.9")
+    annotationProcessor("com.github.LlamaLad7:MixinExtras:0.2.0-beta.9")
+    include("com.github.LlamaLad7:MixinExtras:0.2.0-beta.9")
 }
 
 base {
@@ -33,8 +38,8 @@ base {
 }
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_21
-    targetCompatibility = JavaVersion.VERSION_21
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
 }
 
 tasks.processResources {

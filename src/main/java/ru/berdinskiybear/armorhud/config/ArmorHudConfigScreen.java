@@ -1,5 +1,9 @@
 package ru.berdinskiybear.armorhud.config;
 
+// DISABLED: ukulib 0.6.1+1.19.4 does not have config.option package
+// Config screen functionality is disabled for 1.19.4 compatibility
+
+/*
 import net.minecraft.client.gui.screens.Screen;
 import net.uku3lig.ukulib.config.option.CyclingOption;
 import net.uku3lig.ukulib.config.option.SliderOption;
@@ -49,3 +53,4 @@ public class ArmorHudConfigScreen extends AbstractConfigScreen<ArmorHudConfig> {
         }
     }
 }
+*/

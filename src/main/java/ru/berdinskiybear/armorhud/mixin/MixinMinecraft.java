@@ -14,7 +14,7 @@ public class MixinMinecraft {
     public void playBreakSound(CallbackInfo ci) {
         Player player = ArmorHudMod.getCameraPlayer();
         if (ArmorHudMod.getManager().getConfig().isPlayBreakSound() && player != null && ArmorHudMod.shouldPlayBreakSound(player)) {
-            player.makeSound(ArmorHudMod.ARMOR_BREAKING_SOUND);
+            player.playSound(ArmorHudMod.ARMOR_BREAKING_SOUND, 1.0F, 1.0F);
         }
     }
 }

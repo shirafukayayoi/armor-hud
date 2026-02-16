@@ -6,19 +6,21 @@ import net.fabricmc.api.ModInitializer;
 import net.minecraft.client.AttackIndicatorStatus;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.uku3lig.ukulib.config.ConfigManager;
-import net.uku3lig.ukulib.utils.Ukutils;
+// DISABLED: ukulib ConfigManager and Ukutils are disabled for 1.19.4 compatibility
+// import net.uku3lig.ukulib.config.ConfigManager;
+// import net.uku3lig.ukulib.utils.Ukutils;
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.glfw.GLFW;
-import ru.berdinskiybear.armorhud.compat.BedrockifyCompat;
+// DISABLED: BedrockifyCompat is disabled for 1.19.4 compatibility
+// import ru.berdinskiybear.armorhud.compat.BedrockifyCompat;
 import ru.berdinskiybear.armorhud.config.ArmorHudConfig;
 import ru.berdinskiybear.armorhud.mixin.InventoryMenuAccessor;
 
@@ -29,8 +31,18 @@ import java.util.stream.Stream;
 public final class ArmorHudMod implements ModInitializer {
     public static final String MOD_ID = "ukus-armor-hud";
 
+    // Simple config manager replacement (ukulib ConfigManager disabled for 1.19.4)
     @Getter
-    private static final ConfigManager<ArmorHudConfig> manager = ConfigManager.createDefault(ArmorHudConfig.class, MOD_ID);
+    private static final SimpleConfigManager manager = new SimpleConfigManager();
+    
+    // Simple wrapper class for config management
+    public static class SimpleConfigManager {
+        private ArmorHudConfig config = new ArmorHudConfig();
+        
+        public ArmorHudConfig getConfig() {
+            return config;
+        }
+    }
 
     public static final int STEP = 20;
     public static final int SIZE = 22;
@@ -39,12 +51,14 @@ public final class ArmorHudMod implements ModInitializer {
     public static final int ATTACK_INDICATOR_OFFSET = 23;
     public static final int WARNING_SIZE = 8;
 
-    public static final SoundEvent ARMOR_BREAKING_SOUND = SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(MOD_ID, "armor_breaking"));
+    public static final SoundEvent ARMOR_BREAKING_SOUND = SoundEvent.createVariableRangeEvent(new ResourceLocation(MOD_ID, "armor_breaking"));
 
     public static final EquipmentSlot[] SLOT_IDS = InventoryMenuAccessor.getSLOT_IDS();
 
     private static final List<ItemStack> lastStacks = new ArrayList<>(Collections.nCopies(SLOT_IDS.length, ItemStack.EMPTY));
 
+    // DISABLED: BedrockifyCompat is disabled for 1.19.4 compatibility
+    /*
     @Getter
     private static BedrockifyCompat bedrockifyCompat = null;
 
@@ -56,6 +70,7 @@ public final class ArmorHudMod implements ModInitializer {
             log.debug("Not enabling Bedrockify compatibility");
         }
     }
+    */
 
     @Nullable
     public static Player getCameraPlayer() {
@@ -65,7 +80,7 @@ public final class ArmorHudMod implements ModInitializer {
     /**
      * Returns the bounding box of the widget itself, <strong>excluding</strong> "external" information like warning icon
      */
-    public static Optional<Rect2i> getWidgetRect(GuiGraphics graphics, Player player) {
+    public static Optional<Rect2i> getWidgetRect(int guiWidth, int guiHeight, Player player) {
         ArmorHudConfig config = manager.getConfig();
         List<ItemStack> armorItems = getArmorItems(player);
 
@@ -108,16 +123,17 @@ public final class ArmorHudMod implements ModInitializer {
         final int widgetHeight = config.getOrientation() == ArmorHudConfig.Orientation.VERTICAL ? textureWidth : SIZE;
 
         final int armorWidgetX = config.getOffsetX() * sideMultiplier + switch (config.getAnchor()) {
-            case TOP_CENTER -> (graphics.guiWidth() - widgetWidth) / 2;
-            case TOP, BOTTOM -> (widgetWidth - graphics.guiWidth()) * sideOffsetMultiplier;
+            case TOP_CENTER -> (guiWidth - widgetWidth) / 2;
+            case TOP, BOTTOM -> (widgetWidth - guiWidth) * sideOffsetMultiplier;
             case HOTBAR ->
-                    graphics.guiWidth() / 2 + ((HOTBAR_OFFSET + addedHotbarOffset) * sideMultiplier) + (widgetWidth * sideOffsetMultiplier);
+                    guiWidth / 2 + ((HOTBAR_OFFSET + addedHotbarOffset) * sideMultiplier) + (widgetWidth * sideOffsetMultiplier);
         };
 
         final int armorWidgetY = switch (config.getAnchor()) {
             case BOTTOM, HOTBAR -> {
-                int bedrockifyOffset = bedrockifyCompat != null ? bedrockifyCompat.screenSafeArea() : 0;
-                yield graphics.guiHeight() - widgetHeight - config.getOffsetY() - bedrockifyOffset;
+                // int bedrockifyOffset = bedrockifyCompat != null ? bedrockifyCompat.screenSafeArea() : 0;
+                int bedrockifyOffset = 0; // BedrockifyCompat disabled for 1.19.4
+                yield guiHeight - widgetHeight - config.getOffsetY() - bedrockifyOffset;
             }
             case TOP, TOP_CENTER -> config.getOffsetY();
         };
@@ -128,10 +144,10 @@ public final class ArmorHudMod implements ModInitializer {
     /**
      * Returns the effective bounding box, <strong>including</strong> "external" information like warning icon
      */
-    public static Optional<Rect2i> getEffectiveWidgetRect(GuiGraphics graphics, Player player) {
+    public static Optional<Rect2i> getEffectiveWidgetRect(int guiWidth, int guiHeight, Player player) {
         ArmorHudConfig config = manager.getConfig();
 
-        return getWidgetRect(graphics, player).map(rect -> {
+        return getWidgetRect(guiWidth, guiHeight, player).map(rect -> {
             // TODO should probably extend the bbox horizontally too
             if (config.getOrientation() == ArmorHudConfig.Orientation.HORIZONTAL) {
                 int additionalHeight = 0;
@@ -195,7 +211,12 @@ public final class ArmorHudMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        Ukutils.registerToggleBind(new KeyMapping("armorhud.keybind.toggle", GLFW.GLFW_KEY_UNKNOWN, KeyMapping.Category.register(Identifier.fromNamespaceAndPath(MOD_ID, "key"))),
+        // DISABLED: Ukutils toggle bind disabled for 1.19.4 compatibility
+        // Keybinding functionality requires ukulib utilities
+        /*
+        Ukutils.registerToggleBind(new KeyMapping("armorhud.keybind.toggle", GLFW.GLFW_KEY_UNKNOWN, KeyMapping.Category.register(new ResourceLocation(MOD_ID, "key"))),
                 () -> manager.getConfig().isEnabled(), b -> manager.getConfig().setEnabled(b), Component.translatable("armorhud.keybind.toggle.msg"));
+        */
+        log.info("ArmorHUD initialized for Minecraft 1.19.4");
     }
 }

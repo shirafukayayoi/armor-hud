@@ -1,8 +1,13 @@
 package ru.berdinskiybear.armorhud.mixin;
 
+// DISABLED: SubtitleOverlay push functionality disabled for 1.19.4 compatibility
+// 1.19.4 does not have Matrix3x2fStack (JOML library), injection points don't exist
+
+/*
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
-import net.minecraft.client.gui.GuiGraphics;
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.SubtitleOverlay;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.world.entity.player.Player;
@@ -19,14 +24,18 @@ import java.util.Optional;
 public class MixinSubtitleOverlay {
     // doing the calculation here allows to calculate only once, since there is one translate call for each subtitle
     @Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Font;width(Ljava/lang/String;)I", ordinal = 3))
-    public void calculateOffset(GuiGraphics graphics, CallbackInfo ci, @Share("offset") LocalIntRef offsetRef) {
+    public void calculateOffset(PoseStack poseStack, CallbackInfo ci, @Share("offset") LocalIntRef offsetRef) {
         ArmorHudConfig config = ArmorHudMod.getManager().getConfig();
         if (!config.isEnabled() || !config.isPushSubtitles() || config.getAnchor() != ArmorHudConfig.Anchor.BOTTOM
                 || config.getSide() != ArmorHudConfig.Side.RIGHT) return;
 
         Player player = ArmorHudMod.getCameraPlayer();
         if (player == null) return;
-        Optional<Rect2i> rect = ArmorHudMod.getEffectiveWidgetRect(graphics, player);
+
+        int screenWidth = Minecraft.getInstance().getWindow().getGuiScaledWidth();
+        int screenHeight = Minecraft.getInstance().getWindow().getGuiScaledHeight();
+
+        Optional<Rect2i> rect = ArmorHudMod.getEffectiveWidgetRect(screenWidth, screenHeight, player);
         if (rect.isEmpty()) return;
 
         // The subtitles widget is approx 25 pixels above the bottom of the screen
@@ -34,7 +43,8 @@ public class MixinSubtitleOverlay {
     }
 
     @Inject(method = "render", at = @At(value = "INVOKE", target = "Lorg/joml/Matrix3x2fStack;translate(FF)Lorg/joml/Matrix3x2f;", shift = At.Shift.AFTER, remap = false))
-    public void offset(GuiGraphics graphics, CallbackInfo ci, @Share("offset") LocalIntRef offsetRef) {
-        graphics.pose().translate(0.0F, -offsetRef.get());
+    public void offset(PoseStack poseStack, CallbackInfo ci, @Share("offset") LocalIntRef offsetRef) {
+        poseStack.translate(0.0F, -offsetRef.get(), 0.0F);
     }
 }
+*/

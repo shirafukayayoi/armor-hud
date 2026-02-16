@@ -5,7 +5,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import net.minecraft.world.entity.HumanoidArm;
-import net.uku3lig.ukulib.config.option.StringTranslatable;
 
 import java.io.Serializable;
 
@@ -37,7 +36,7 @@ public class ArmorHudConfig implements Serializable {
 
     @Getter
     @AllArgsConstructor
-    public enum Anchor implements StringTranslatable {
+    public enum Anchor {
         TOP_CENTER("top_center", "armorhud.option.topCenter"),
         TOP("top", "armorhud.option.top"),
         BOTTOM("bottom", "armorhud.option.bottom"),
@@ -53,7 +52,7 @@ public class ArmorHudConfig implements Serializable {
 
     @Getter
     @AllArgsConstructor
-    public enum Side implements StringTranslatable {
+    public enum Side {
         LEFT("left", "options.mainHand.left"),
         RIGHT("right", "options.mainHand.right");
 
@@ -71,7 +70,7 @@ public class ArmorHudConfig implements Serializable {
 
     @Getter
     @AllArgsConstructor
-    public enum OffhandSlotBehavior implements StringTranslatable {
+    public enum OffhandSlotBehavior {
         ALWAYS_IGNORE("always_ignore", "armorhud.option.alwaysIgnore"),
         ADHERE("adhere", "armorhud.option.adhere"),
         ALWAYS_LEAVE_SPACE("always_leave_space", "armorhud.option.alwaysLeaveSpace");
@@ -82,7 +81,7 @@ public class ArmorHudConfig implements Serializable {
 
     @Getter
     @AllArgsConstructor
-    public enum WidgetShown implements StringTranslatable {
+    public enum WidgetShown {
         ALWAYS("always", "armorhud.option.always"),
         IF_ANY_PRESENT("if_any_present", "armorhud.option.ifAnyPresent"),
         NOT_EMPTY("not_empty", "armorhud.option.notEmpty"),
@@ -98,7 +97,7 @@ public class ArmorHudConfig implements Serializable {
 
     @Getter
     @AllArgsConstructor
-    public enum Style implements StringTranslatable {
+    public enum Style {
         HOTBAR("hotbar", "armorhud.option.hotbar"),
         ROUNDED_CORNERS("rounded_corners", "armorhud.option.roundedCorners"),
         ROUNDED("rounded", "armorhud.option.rounded"),
@@ -110,7 +109,7 @@ public class ArmorHudConfig implements Serializable {
 
     @Getter
     @AllArgsConstructor
-    public enum Orientation implements StringTranslatable {
+    public enum Orientation {
         HORIZONTAL("horizontal", "armorhud.option.horizontal"),
         VERTICAL("vertical", "armorhud.option.vertical");
 
@@ -120,7 +119,7 @@ public class ArmorHudConfig implements Serializable {
 
     @Getter
     @AllArgsConstructor
-    public enum DurabilityDisplay implements StringTranslatable {
+    public enum DurabilityDisplay {
         BAR("bar", "armorhud.option.bar"),
         NUMERIC("numeric", "armorhud.option.numeric"),
         PERCENTAGE("percentage", "armorhud.option.percentage");
