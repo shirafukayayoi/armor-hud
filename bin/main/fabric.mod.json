@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "ukus-armor-hud",
+  "version": "${version}",
+  "name": "uku's Armor HUD",
+  "description": "This mod adds a minimalistic vanilla-like widget that shows your armor items and a warning if durability is low enough. Forked by uku.",
+  "authors": ["BerdinskiyBear", "uku"],
+  "contributors": ["AnAwesomGuy"],
+  "contact": {
+    "homepage": "https://github.com/uku3lig/armor-hud",
+    "issues": "https://github.com/uku3lig/armor-hud/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/ukus-armor-hud/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "main": ["ru.berdinskiybear.armorhud.ArmorHudMod"]
+  },
+  "mixins": ["ukus-armor-hud.mixins.json"],
+  "depends": {
+    "minecraft": "1.19.4",
+    "fabricloader": ">=0.14",
+    "ukulib": "^0.6.1",
+    "fabric-resource-loader-v0": "*"
+  },
+  "breaks": {
+    "armor_hud": "*"
+  }
+}

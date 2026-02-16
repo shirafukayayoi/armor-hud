@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "package": "ru.berdinskiybear.armorhud.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [],
+  "client": [
+    "InventoryMenuAccessor",
+    "MixinBossHealthOverlay",
+    "MixinGui",
+    "MixinMinecraft"
+  ],
+  "server": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
